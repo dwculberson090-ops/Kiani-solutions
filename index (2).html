@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiani Solutions LLC — Renovation &amp; Remodeling, Rio Grande Valley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14181c;
+    --ink-deep:#0c0f12;
+    --plaster:#f2ede3;
+    --plaster-dim:#c9c2b2;
+    --brass:#b6934f;
+    --brass-bright:#d3ac68;
+    --clay:#9c5236;
+    --slate:#5b6570;
+    --line: rgba(242,237,227,0.12);
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--plaster);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--brass-bright);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--brass-bright);
+    display:inline-block;
+  }
+  h1,h2,h3{font-family:var(--font-display); font-weight:600; letter-spacing:-0.01em;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 28px;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:14.5px;
+    letter-spacing:0.01em;
+    border-radius:2px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .btn-primary{background:var(--brass); color:var(--ink-deep);}
+  .btn-primary:hover{background:var(--brass-bright); transform:translateY(-2px);}
+  .btn-ghost{border-color:var(--line); color:var(--plaster);}
+  .btn-ghost:hover{border-color:var(--brass-bright); color:var(--brass-bright);}
+
+  /* tile motif divider, used as the site's signature structural device */
+  .tile-rule{
+    display:flex;
+    width:100%;
+    height:6px;
+    overflow:hidden;
+  }
+  .tile-rule span{
+    flex:1;
+    background:var(--slate);
+    opacity:0.35;
+    margin-right:2px;
+    transform-origin:center;
+  }
+  .tile-rule span:nth-child(3n){background:var(--brass); opacity:0.55;}
+  .tile-rule span:nth-child(5n){background:var(--clay); opacity:0.45;}
+
+  /* NAV */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(20,24,28,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; max-width:1180px; margin:0 auto;
+  }
+  .logo{font-family:var(--font-display); font-size:20px; font-weight:700; letter-spacing:0.02em;}
+  .logo span{color:var(--brass-bright); font-style:italic; font-weight:500;}
+  .nav-links{display:flex; gap:34px; font-size:14px; font-weight:500;}
+  .nav-links a{color:var(--plaster-dim); transition:color .2s;}
+  .nav-links a:hover{color:var(--plaster);}
+  .nav-cta{display:flex; align-items:center; gap:20px;}
+  .nav-phone{font-family:var(--font-mono); font-size:14px; color:var(--brass-bright); display:none;}
+  .menu-btn{display:none; background:none; border:none; color:var(--plaster); font-size:24px; cursor:pointer;}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:190px 0 120px;
+    overflow:hidden;
+  }
+  .tile-field{
+    position:absolute; inset:0;
+    display:grid;
+    grid-template-columns:repeat(14,1fr);
+    grid-auto-rows:1fr;
+    opacity:0.9;
+  }
+  .tile-field div{
+    border:1px solid var(--line);
+    background:var(--ink-deep);
+    transform:scale(0.4);
+    opacity:0;
+    animation:tileIn 1s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  @keyframes tileIn{
+    to{transform:scale(1); opacity:1;}
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at 30% 20%, rgba(182,147,79,0.14), transparent 55%),
+               linear-gradient(180deg, rgba(20,24,28,0.55) 0%, rgba(20,24,28,0.94) 78%, var(--ink) 100%);
+  }
+  .hero-inner{position:relative; z-index:2;}
+  .hero h1{
+    font-size:clamp(40px,6vw,74px);
+    line-height:1.04;
+    max-width:840px;
+    margin:26px 0 24px;
+  }
+  .hero h1 em{font-style:italic; color:var(--brass-bright); font-weight:500;}
+  .hero p.lede{
+    max-width:520px;
+    font-size:17px;
+    color:var(--plaster-dim);
+    margin-bottom:40px;
+  }
+  .hero-cta{display:flex; align-items:center; gap:24px; flex-wrap:wrap;}
+  .hero-note{font-family:var(--font-mono); font-size:12.5px; color:var(--slate); margin-top:20px;}
+
+  /* STATS */
+  .stats{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--ink-deep);
+  }
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+  }
+  .stat{
+    padding:34px 32px;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:var(--font-display); font-size:32px; color:var(--brass-bright); font-weight:600;}
+  .stat .label{font-family:var(--font-mono); font-size:11.5px; text-transform:uppercase; letter-spacing:0.09em; color:var(--slate); margin-top:6px;}
+
+  /* SECTION generic */
+  section{padding:120px 0;}
+  .section-head{max-width:640px; margin-bottom:64px;}
+  .section-head h2{font-size:clamp(30px,4vw,44px); margin-top:18px; line-height:1.12;}
+  .section-head p{color:var(--plaster-dim); margin-top:18px; font-size:16px; max-width:520px;}
+
+  /* SERVICES */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--ink);
+    padding:38px 32px;
+    transition:background .3s ease;
+  }
+  .service-card:hover{background:var(--ink-deep);}
+  .service-card .mark{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--clay);
+    letter-spacing:0.08em;
+  }
+  .service-card h3{font-size:21px; margin:16px 0 10px; font-weight:600;}
+  .service-card p{font-size:14.5px; color:var(--plaster-dim);}
+
+  /* PROCESS */
+  .process{background:var(--ink-deep);}
+  .process-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+    margin-top:20px;
+  }
+  .process-step{position:relative; padding-top:28px; border-top:1px solid var(--line);}
+  .process-step .step-num{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--brass-bright);
+    display:block;
+    margin-bottom:14px;
+  }
+  .process-step h3{font-size:19px; margin-bottom:10px; font-weight:600;}
+  .process-step p{font-size:14px; color:var(--plaster-dim);}
+
+  /* MATERIALS / SWATCH BAND (signature visual, replaces stock photography) */
+  .swatch-band{padding:0;}
+  .swatch-row{display:grid; grid-template-columns:repeat(6,1fr); height:220px;}
+  .swatch{position:relative; overflow:hidden; border-right:1px solid var(--ink);}
+  .swatch:last-child{border-right:none;}
+  .swatch .grout{
+    position:absolute; inset:0;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-template-rows:repeat(6,1fr);
+    gap:3px;
+    padding:3px;
+  }
+  .swatch .grout div{background:var(--tile-color); opacity:0.9;}
+  .swatch .swatch-label{
+    position:absolute; bottom:12px; left:14px;
+    font-family:var(--font-mono);
+    font-size:11px; letter-spacing:0.05em;
+    color:var(--ink-deep);
+    background:rgba(242,237,227,0.85);
+    padding:3px 8px;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials{background:var(--ink);}
+  .test-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .test-card{background:var(--ink); padding:34px 30px; display:flex; flex-direction:column; justify-content:space-between; min-height:230px;}
+  .test-card .quote{font-family:var(--font-display); font-style:italic; font-size:18px; line-height:1.5; color:var(--plaster);}
+  .test-card .who{margin-top:22px; display:flex; align-items:center; justify-content:space-between;}
+  .test-card .who .name{font-size:13.5px; font-weight:600;}
+  .test-card .who .stars{font-family:var(--font-mono); font-size:12px; color:var(--brass-bright);}
+
+  /* SERVICE AREA */
+  .area{background:var(--ink-deep);}
+  .area-inner{display:grid; grid-template-columns:1.1fr 0.9fr; gap:70px; align-items:center;}
+  .area-list{display:grid; grid-template-columns:1fr 1fr; gap:14px 30px; margin-top:28px;}
+  .area-list li{
+    font-size:15px; color:var(--plaster-dim);
+    padding-bottom:12px; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between;
+  }
+  .area-list li span{font-family:var(--font-mono); font-size:11px; color:var(--slate);}
+  .area-visual{
+    aspect-ratio:1/1;
+    border:1px solid var(--line);
+    position:relative;
+    background:
+      radial-gradient(circle at 46% 42%, rgba(182,147,79,0.5), transparent 42%),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, var(--line) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, var(--line) 40px);
+  }
+  .area-visual .pin{
+    position:absolute; top:46%; left:44%;
+    width:10px; height:10px; border-radius:50%;
+    background:var(--brass-bright);
+    box-shadow:0 0 0 6px rgba(211,172,104,0.18);
+  }
+  .area-visual .pin-label{
+    position:absolute; top:calc(46% - 26px); left:calc(44% + 16px);
+    font-family:var(--font-mono); font-size:11px; color:var(--brass-bright);
+    white-space:nowrap;
+  }
+
+  /* CONTACT */
+  .contact-inner{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:70px;
+  }
+  .contact-info .info-line{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:18px 0; border-bottom:1px solid var(--line);
+  }
+  .contact-info .info-line .k{font-family:var(--font-mono); font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--slate);}
+  .contact-info .info-line .v{font-size:16px; color:var(--plaster);}
+  form{display:flex; flex-direction:column; gap:18px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  label{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.07em; color:var(--slate); margin-bottom:8px; display:block;}
+  input, select, textarea{
+    width:100%;
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--plaster);
+    padding:13px 14px;
+    font-family:var(--font-body);
+    font-size:14.5px;
+    border-radius:2px;
+  }
+  input:focus, select:focus, textarea:focus{outline:none; border-color:var(--brass-bright);}
+  textarea{resize:vertical; min-height:110px;}
+  select{appearance:none;}
+  form .btn{align-self:flex-start; margin-top:6px;}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line); padding:56px 0 40px; background:var(--ink-deep);}
+  .footer-grid{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:30px;}
+  .footer-links{display:flex; gap:28px; font-size:13.5px; color:var(--plaster-dim);}
+  .footer-fine{font-family:var(--font-mono); font-size:11px; color:var(--slate); margin-top:26px;}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (max-width:960px){
+    .nav-links{display:none;}
+    .menu-btn{display:block;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(2){border-right:none;}
+    .services-grid{grid-template-columns:1fr 1fr;}
+    .process-grid{grid-template-columns:1fr 1fr;}
+    .test-grid{grid-template-columns:1fr;}
+    .area-inner{grid-template-columns:1fr;}
+    .contact-inner{grid-template-columns:1fr;}
+    .swatch-row{grid-template-columns:repeat(3,1fr);}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 20px;}
+    .services-grid{grid-template-columns:1fr;}
+    .process-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:1fr 1fr;}
+    section{padding:80px 0;}
+    .hero{padding:150px 0 80px;}
+    .swatch-row{grid-template-columns:repeat(2,1fr); height:160px;}
+    .footer-grid{flex-direction:column; align-items:flex-start;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .tile-field div{animation:none; opacity:0.5; transform:none;}
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo">KIANI <span>Solutions</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#work">Craft</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#area">Service Area</a></li>
+    </ul>
+    <div class="nav-cta">
+      <span class="nav-phone">(956) 555-0142</span>
+      <a href="#contact" class="btn btn-primary">Get an estimate</a>
+    </div>
+    <button class="menu-btn" aria-label="Menu">&#9776;</button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="tile-field" id="tileField"></div>
+    <div class="wrap hero-inner">
+      <div class="eyebrow">Rio Grande Valley &mdash; Licensed &amp; Insured General Contractor</div>
+      <h1>Renovation work<br>built the way <em>you'd</em><br>redo it yourself.</h1>
+      <p class="lede">Kiani Solutions plans, tiles, plumbs and paints full home renovations across the Valley &mdash; from a single walk-in shower to a five-room remodel &mdash; and stands behind every seam of it.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Book a walkthrough</a>
+        <a href="#work" class="btn btn-ghost">See how we work</a>
+      </div>
+      <div class="hero-note">NO SUBCONTRACTED TILE WORK &nbsp;/&nbsp; SAME CREW START TO FINISH &nbsp;/&nbsp; FREE ON-SITE ESTIMATE</div>
+    </div>
+  </section>
+
+  <div class="tile-rule" id="ruleTop"></div>
+
+  <section class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat"><div class="num">5.0</div><div class="label">Average review rating</div></div>
+      <div class="stat"><div class="num">150+</div><div class="label">Renovations completed</div></div>
+      <div class="stat"><div class="num">10+</div><div class="label">Years serving the Valley</div></div>
+      <div class="stat"><div class="num">100%</div><div class="label">In-house crew, no subs</div></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">What we build</div>
+        <h2>One crew, every trade a full remodel needs.</h2>
+        <p>Most contractors hand your project to strangers between trades. Ours doesn't &mdash; the people who tile your shower are the same people who framed it.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <span class="mark">01 / BATH</span>
+          <h3>Bathroom remodels</h3>
+          <p>Full gut renovations, walk-in shower conversions, tub replacements and fixture upgrades.</p>
+        </div>
+        <div class="service-card reveal">
+          <span class="mark">02 / TILE</span>
+          <h3>Tile &amp; stonework</h3>
+          <p>Precision tile setting for showers, floors, backsplashes and outdoor living spaces.</p>
+        </div>
+        <div class="service-card reveal">
+          <span class="mark">03 / KITCHEN</span>
+          <h3>Kitchen renovations</h3>
+          <p>Cabinetry, counters, plumbing and layout changes handled under one roof.</p>
+        </div>
+        <div class="service-card reveal">
+          <span class="mark">04 / PAINT</span>
+          <h3>Interior &amp; exterior painting</h3>
+          <p>Full-property repaints with prep work that actually holds up to South Texas heat.</p>
+        </div>
+        <div class="service-card reveal">
+          <span class="mark">05 / PLUMB</span>
+          <h3>Plumbing repairs</h3>
+          <p>Sink, shower and supply-line work folded directly into your remodel timeline.</p>
+        </div>
+        <div class="service-card reveal">
+          <span class="mark">06 / MOBILE</span>
+          <h3>Mobile home &amp; RV renovation</h3>
+          <p>Tub-to-shower conversions and full interior updates built for manufactured homes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tile-rule"></div>
+
+  <section id="process" class="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">How a project runs</div>
+        <h2>Four stages. No surprises in between.</h2>
+      </div>
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <span class="step-num">01</span>
+          <h3>Walkthrough &amp; estimate</h3>
+          <p>Ahmad comes to you, scopes the project in person and gives you a written estimate on the spot.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="step-num">02</span>
+          <h3>Design &amp; materials</h3>
+          <p>Pick tile, fixtures and finishes together before a single wall comes down.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="step-num">03</span>
+          <h3>Build</h3>
+          <p>Your crew works the site daily, keeps it clean, and keeps you updated as it moves.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="step-num">04</span>
+          <h3>Walkthrough &amp; warranty</h3>
+          <p>We walk the finished space with you and stand by the work after we're gone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="swatch-band reveal">
+    <div class="wrap" style="margin-bottom:44px;">
+      <div class="section-head" style="margin-bottom:0;">
+        <div class="eyebrow">The material palette</div>
+        <h2>Every remodel starts with what it's made of.</h2>
+      </div>
+    </div>
+    <div class="swatch-row" id="swatchRow"></div>
+  </section>
+
+  <div class="tile-rule"></div>
+
+  <section id="testimonials" class="testimonials">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">From the neighborhood</div>
+        <h2>What it's like working with the crew.</h2>
+      </div>
+      <div class="test-grid">
+        <div class="test-card reveal">
+          <p class="quote">"Excellent craftsmanship, and they kept the site spotless the entire time. Every question we had got answered fast."</p>
+          <div class="who"><span class="name">Moses Garcia</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+        </div>
+        <div class="test-card reveal">
+          <p class="quote">"Professional and punctual from day one. The finished work went beyond what we expected, done on budget and on time."</p>
+          <div class="who"><span class="name">Monsse Guinand</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+        </div>
+        <div class="test-card reveal">
+          <p class="quote">"Our walk-in shower conversion turned out beautifully. Ahmad responds faster than any contractor we've worked with."</p>
+          <div class="who"><span class="name">Janna Laumann</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+        </div>
+        <div class="test-card reveal">
+          <p class="quote">"Working with the Kiani crew was effortless. They delivered exactly what was promised, and the work is impeccable."</p>
+          <div class="who"><span class="name">Adrian Ayala</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+        </div>
+        <div class="test-card reveal">
+          <p class="quote">"We've had two rooms redone by this team and we're consistently impressed with how professional they are."</p>
+          <div class="who"><span class="name">Gina Vasquez</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+        </div>
+        <div class="test-card reveal">
+          <p class="quote">"Years of projects together now, and every single one has been first-class, reliable work from a crew you can trust."</p>
+          <div class="who"><span class="name">Bob Lysak</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="area" class="area">
+    <div class="wrap area-inner">
+      <div class="reveal">
+        <div class="eyebrow">Where we work</div>
+        <h2>Based in Mission, building across the Valley.</h2>
+        <p style="color:var(--plaster-dim); margin-top:16px; max-width:460px;">If it's within reach of Mission, we're already on our way. Outside this list? Ask &mdash; we still may be able to help.</p>
+        <ul class="area-list">
+          <li>Mission <span>HQ</span></li>
+          <li>McAllen <span>15 MIN</span></li>
+          <li>Edinburg <span>20 MIN</span></li>
+          <li>Pharr <span>18 MIN</span></li>
+          <li>Weslaco <span>28 MIN</span></li>
+          <li>Alamo <span>22 MIN</span></li>
+        </ul>
+      </div>
+      <div class="area-visual reveal">
+        <div class="pin"></div>
+        <div class="pin-label">MISSION, TX</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tile-rule"></div>
+
+  <section id="contact">
+    <div class="wrap contact-inner">
+      <div class="reveal">
+        <div class="eyebrow">Start your project</div>
+        <h2 style="font-size:36px; margin:18px 0 30px;">Tell us what you're renovating.</h2>
+        <div class="contact-info">
+          <div class="info-line"><span class="k">Phone</span><span class="v">(956) 555-0142</span></div>
+          <div class="info-line"><span class="k">Email</span><span class="v">hello@kianisolutions.com</span></div>
+          <div class="info-line"><span class="k">Hours</span><span class="v">Mon&ndash;Sat, 8am&ndash;6pm</span></div>
+          <div class="info-line"><span class="k">Response time</span><span class="v">Same day, most days</span></div>
+        </div>
+      </div>
+      <form class="reveal" onsubmit="event.preventDefault(); this.querySelector('.btn').textContent='Request sent'; this.querySelector('.btn').style.pointerEvents='none';">
+        <div class="form-row">
+          <div>
+            <label>Name</label>
+            <input type="text" placeholder="Your full name" required>
+          </div>
+          <div>
+            <label>Phone</label>
+            <input type="tel" placeholder="(956) 000-0000" required>
+          </div>
+        </div>
+        <div>
+          <label>Project type</label>
+          <select>
+            <option>Bathroom remodel</option>
+            <option>Tile work</option>
+            <option>Kitchen renovation</option>
+            <option>Painting</option>
+            <option>Plumbing repair</option>
+            <option>Mobile home / RV renovation</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div>
+          <label>Tell us about the space</label>
+          <textarea placeholder="Rooms involved, rough timeline, anything we should know before we visit"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Request a walkthrough</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <a href="#top" class="logo">KIANI <span>Solutions</span></a>
+      <div class="footer-fine">Kiani Solutions LLC &mdash; Licensed &amp; insured general contractor, Rio Grande Valley, TX</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  var field = document.getElementById('tileField');
+  var cols = 14, rows = 7;
+  for (var i = 0; i < cols * rows; i++){
+    var d = document.createElement('div');
+    d.style.animationDelay = (Math.random() * 1.4) + 's';
+    field.appendChild(d);
+  }
+
+  var ruleTop = document.getElementById('ruleTop');
+  for (var i = 0; i < 60; i++){
+    var s = document.createElement('span');
+    ruleTop.appendChild(s);
+  }
+  document.querySelectorAll('.tile-rule').forEach(function(rule){
+    if (rule.children.length) return;
+    for (var i = 0; i < 60; i++){
+      var s = document.createElement('span');
+      rule.appendChild(s);
+    }
+  });
+
+  var tileColors = ['#9c5236','#b6934f','#5b6570','#c9c2b2','#3a2f27','#7a6a52'];
+  var labels = ['Burnt clay','Brass matte','Slate grey','Bone plaster','Espresso wood','Sand travertine'];
+  var swatchRow = document.getElementById('swatchRow');
+  for (var i = 0; i < 6; i++){
+    var sw = document.createElement('div');
+    sw.className = 'swatch';
+    sw.style.setProperty('--tile-color', tileColors[i]);
+    var grout = document.createElement('div');
+    grout.className = 'grout';
+    for (var g = 0; g < 24; g++){
+      grout.appendChild(document.createElement('div'));
+    }
+    var label = document.createElement('div');
+    label.className = 'swatch-label';
+    label.textContent = labels[i];
+    sw.appendChild(grout);
+    sw.appendChild(label);
+    swatchRow.appendChild(sw);
+  }
+
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  window.addEventListener('scroll', function(){
+    var phone = document.querySelector('.nav-phone');
+    if (window.scrollY > 80){ phone.style.display = 'block'; } else { phone.style.display = 'none'; }
+  });
+</script>
+
+</body>
+</html>
